@@ -1,4 +1,4 @@
-## Memory Usage
+## Memory Usage ##
 init.js --> Room Exits and Phases
 main.js --> Check for dead creeps, track script version, track CPU bucket used and limit
 prototype.creep.js --> get creep role
@@ -16,7 +16,7 @@ role.storageUpgrader.js --> working state machine, track container id
 role.upgrader.js --> working state machine
 role.wallRepairer.js --> working state machine
 
-##memory structure
+## memory structure ##
 rooms[]
 - roomName
 - Exits[] boolean (1, 3, 5, 7)
