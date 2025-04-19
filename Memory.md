@@ -16,7 +16,7 @@ role.storageUpgrader.js --> working state machine, track container id
 role.upgrader.js --> working state machine
 role.wallRepairer.js --> working state machine
 
-## memory structure ##
+## Memory Structure ##
 rooms[]
 - roomName
 - Exits[] boolean (1, 3, 5, 7)
