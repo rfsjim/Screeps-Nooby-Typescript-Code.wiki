@@ -23,3 +23,42 @@
 - Creep [`CARRY`, `WORK`, `MOVE`] will move 1 square per tick if it does not bear energy, and 1 square per 2 ticks if loaded.
 - Creep [`TOUGH`, `ATTACK`, `ATTACK`, `MOVE`, `MOVE`, `MOVE`] will move at maximum speed of 1 square per tick.
 - Creep [`TOUGH`, `ATTACK`, `ATTACK`, `MOVE`, `MOVE`] will move 1 square per 2 ticks because of rounding up.
+
+## Creep Build Considerations
+- **Miner** - Five `work` parts will empty a `source` in the refresh timeframe `spawnCreep([WORK, WORK, WORK, WORK, WORK, MOVE], 'miner' + Game.time, creepMemory) == 0)`
+- **Lorry** - `Lorry` has twice the carry parts to move parts `numberOfParts = Math.floor(energy / ((BODYPART_COST["carry"]*2) + BODYPART_COST["move"]))` make sure that the lorry isn't too big (considering max size of 50 parts) `numberOfParts = Math.min(numberOfParts,Math.floor(50/3));` then build `Lorry`
+```ts
+let body = [];
+    for (let i=0;i<numberOfParts * 2;i++) {
+      body.push(CARRY);
+    }
+    for (let i=0;i<numberOfParts;i++) {
+      body.push(MOVE);
+    }
+```
+- **`WORK`,`CARRY`,`MOVE` General Creep** - Create a balanced creep as big as possible with the given energy, min parts group is a `WORK` `MOVE` `CARRY`
+```ts
+let minFloorRequiredEnergy = (BODYPART_COST["work"] + BODYPART_COST["move"] + BODYPART_COST["carry"]);
+let numberofParts = Math.floor(energy / minFloorRequiredEnergy);
+numberofParts = Math.min(numberofParts, Math.floor(50/3));
+let body = [];
+for (let i=0;i<numberofParts;i++)
+{
+    body.push(WORK);
+}
+for (let i=0;i<numberofParts;i++)
+{
+    body.push(CARRY);
+}
+for (let i=0;i<numberofParts;i++)
+{
+    body.push(MOVE);
+}
+
+// create a creep with created body part for the given role
+let creepMemory = { memory: {role: roleName, working: false}};
+if (spawnCreep(body, roleName + Game.time, creepMemory) == 0)
+{
+    return;
+}
+```
