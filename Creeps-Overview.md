@@ -36,11 +36,11 @@ let body = [];
       body.push(MOVE);
     }
 ```
-- **`WORK`,`CARRY`,`MOVE` General Creep** - Create a balanced creep as big as possible with the given energy, min parts group is a `WORK` `MOVE` `CARRY`
+- **`WORK`,`CARRY`,`MOVE`, `MOVE` General Creep** - Create a balanced creep as big as possible with the given energy, min parts group is a `WORK` `MOVE` `MOVE` `CARRY`
 ```ts
-let minFloorRequiredEnergy = (BODYPART_COST["work"] + BODYPART_COST["move"] + BODYPART_COST["carry"]);
+let minFloorRequiredEnergy = (BODYPART_COST["work"] + ( 2 * BODYPART_COST["move"]) + BODYPART_COST["carry"]);
 let numberofParts = Math.floor(energy / minFloorRequiredEnergy);
-numberofParts = Math.min(numberofParts, Math.floor(50/3));
+numberofParts = Math.min(numberofParts, Math.floor(50/4));
 let body = [];
 for (let i=0;i<numberofParts;i++)
 {
@@ -52,6 +52,7 @@ for (let i=0;i<numberofParts;i++)
 }
 for (let i=0;i<numberofParts;i++)
 {
+    body.push(MOVE);
     body.push(MOVE);
 }
 
