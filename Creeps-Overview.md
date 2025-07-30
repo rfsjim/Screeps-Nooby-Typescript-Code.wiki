@@ -26,13 +26,13 @@
 
 ## Creep Build Considerations
 - **Miner** - Five `work` parts will empty a `source` in the refresh timeframe `spawnCreep([WORK, WORK, WORK, WORK, WORK, MOVE], 'miner' + Game.time, creepMemory) == 0)`
-- **Lorry** - `Lorry` has twice the carry parts to move parts `numberOfParts = Math.floor(energy / ((BODYPART_COST["carry"]*2) + BODYPART_COST["move"]))` make sure that the lorry isn't too big (considering max size of 50 parts) `numberOfParts = Math.min(numberOfParts,Math.floor(50/3));` then build `Lorry`
+- **Lorry** - `Lorry` has twice the `move` parts to `carry` parts `numberOfParts = Math.floor(energy / ((BODYPART_COST["carry"]) + BODYPART_COST["move"]*2))` make sure that the lorry isn't too big (considering max size of 50 parts) `numberOfParts = Math.min(numberOfParts,Math.floor(50/3));` then build `Lorry`
 ```ts
 let body = [];
-    for (let i=0;i<numberOfParts * 2;i++) {
+    for (let i=0;i<numberOfParts;i++) {
       body.push(CARRY);
     }
-    for (let i=0;i<numberOfParts;i++) {
+    for (let i=0;i<numberOfParts * 2;i++) {
       body.push(MOVE);
     }
 ```
